@@ -1,0 +1,16 @@
+[gd_scene format=3 uid="uid://dhj3jtlupqqml"]
+
+[ext_resource type="PackedScene" uid="uid://cwgta05voetry" path="res://scenes/tables/table_0.tscn" id="1_ke0hl"]
+[ext_resource type="Curve2D" path="res://assets/tables/table_3.tres" id="2_8oyqu"]
+[ext_resource type="Script" uid="uid://d30ghclesk2fp" path="res://scripts/kickback.gd" id="3_8oyqu"]
+
+[node name="table_3" unique_id=1475713489 instance=ExtResource("1_ke0hl")]
+
+[node name="TableWall" parent="." index="6" unique_id=568734537]
+curve = ExtResource("2_8oyqu")
+
+[node name="Area2D" type="Area2D" parent="." index="7" unique_id=1042464001]
+position = Vector2(31, 1092)
+script = ExtResource("3_8oyqu")
+points = 25
+kick_speed = 1800.0

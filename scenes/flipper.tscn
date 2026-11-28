@@ -1,0 +1,14 @@
+[gd_scene format=3 uid="uid://7vw81esvqw0o"]
+
+[ext_resource type="Texture2D" uid="uid://dnjitfcgd7enp" path="res://assets/flipper.png" id="1_drbyk"]
+[ext_resource type="Script" uid="uid://dk38ei34r028q" path="res://scripts/flipper.gd" id="1_j537t"]
+
+[node name="flipper" type="AnimatableBody2D" unique_id=1590957776]
+script = ExtResource("1_j537t")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1811583275]
+texture = ExtResource("1_drbyk")
+offset = Vector2(48, 0)
+
+[node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="." unique_id=1861025531]
+polygon = PackedVector2Array(-4, -11, 5, -11, 103, -8, 105, -7, 108, -4, 109, -2, 109, 4, 108, 6, 105, 9, 102, 10, 5, 13, -4, 13, -7, 11, -12, 7, -12, -5, -8, -9)

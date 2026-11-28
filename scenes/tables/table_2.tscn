@@ -1,0 +1,32 @@
+[gd_scene format=3 uid="uid://52rh6uyqkj5q"]
+
+[ext_resource type="PackedScene" uid="uid://cwgta05voetry" path="res://scenes/tables/table_0.tscn" id="1_plky7"]
+[ext_resource type="Curve2D" uid="uid://xgdtfqt4e7ow" path="res://assets/tables/table_2.tres" id="2_6xk1l"]
+[ext_resource type="Script" uid="uid://bro66f4l4qw4n" path="res://scripts/bumper.gd" id="2_fsvj4"]
+
+[node name="table_2" unique_id=1475713489 instance=ExtResource("1_plky7")]
+starting_balls = 3
+
+[node name="FlipperLeft" parent="." index="1" unique_id=468379818]
+color = Color(0, 0, 0, 1)
+
+[node name="FlipperRight" parent="." index="2" unique_id=580196232]
+color = Color(0, 0, 0, 1)
+
+[node name="Bumper" parent="." index="5" unique_id=337529630]
+position = Vector2(362, 318)
+color = Color(0.12298488, 0.12298488, 0.12298488, 1)
+
+[node name="Bumper2" parent="." index="6" unique_id=1590180733]
+position = Vector2(458, 521)
+color = Color(0.13755062, 0.13755065, 0.13755062, 1)
+
+[node name="Bumper3" type="StaticBody2D" parent="." index="7" unique_id=2135587936]
+position = Vector2(261, 608)
+script = ExtResource("2_fsvj4")
+color = Color(0.15487596, 0.154876, 0.15487596, 1)
+
+[node name="TableWall" parent="." index="8" unique_id=568734537]
+curve = ExtResource("2_6xk1l")
+color = Color(0.14044744, 0.14044744, 0.14044744, 1)
+bounce = 0.2

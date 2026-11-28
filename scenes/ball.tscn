@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://cw5fiouwq6wwe"]
+
+[ext_resource type="Script" uid="uid://dydp4nw8i5fes" path="res://scripts/ball.gd" id="1_7s4qf"]
+
+[sub_resource type="PhysicsMaterial" id="PhysicsMaterial_n1dj2"]
+friction = 0.0
+bounce = 0.2
+
+[node name="Ball" type="RigidBody2D" unique_id=409139612]
+physics_material_override = SubResource("PhysicsMaterial_n1dj2")
+continuous_cd = 2
+contact_monitor = true
+max_contacts_reported = 2
+script = ExtResource("1_7s4qf")
+radius = 16.0
+max_speed = 1800.0
+bounce = 0.35

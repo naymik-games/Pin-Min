@@ -1,0 +1,36 @@
+[gd_scene format=3 uid="uid://dof7h1dke1lsp"]
+
+[ext_resource type="PackedScene" uid="uid://cwgta05voetry" path="res://scenes/tables/table_0.tscn" id="1_c507s"]
+[ext_resource type="Curve2D" path="res://assets/tables/table_1.tres" id="2_bkkqt"]
+[ext_resource type="Script" uid="uid://c6o0srnryj356" path="res://scripts/kicker.gd" id="3_08c37"]
+[ext_resource type="Script" uid="uid://bfvtmraum87po" path="res://scripts/spinner.gd" id="4_dsvqq"]
+
+[node name="table_1" unique_id=1475713489 instance=ExtResource("1_c507s")]
+table_theme = 1
+
+[node name="Bumper" parent="." index="5" unique_id=337529630]
+position = Vector2(365, 448)
+radius = 56.0
+
+[node name="TableWall" parent="." index="7" unique_id=568734537]
+curve = ExtResource("2_bkkqt")
+bounce = 0.1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." index="8" unique_id=1888640711]
+position = Vector2(192.99997, 882.99994)
+rotation = 0.7853982
+script = ExtResource("3_08c37")
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." index="9" unique_id=850380098]
+position = Vector2(539, 883)
+rotation = -0.7853982
+script = ExtResource("3_08c37")
+
+[node name="Area2D" type="Area2D" parent="." index="10" unique_id=788832125]
+position = Vector2(271, 742)
+rotation = -0.30891585
+script = ExtResource("4_dsvqq")
+ball_drag = 0.1
+
+[node name="trap" parent="." index="11" unique_id=2084133384]
+capture_radius = 6.0
