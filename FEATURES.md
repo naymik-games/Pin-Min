@@ -1,11 +1,19 @@
-# Minimalist Pinball: Feature Summary
-
-*Godot (GDScript) · November 28, 2026*
+# Pin-Min — Features Summary
 
 ## Overview
+A minimalist 2D pinball game built in Godot with custom table layouts, modular playfield elements, and a crisp white-background / black-outline visual style.
 
-A minimalist pinball game in Godot where each table is a single closed outline and the goal is to clear tables, not just rack up points. Everything is drawn in two colors (foreground on background), with black on white as the default.
+## Game Modes
+- **TABLE RUN**: Start with 5 balls and clear as many tables as possible to push progression and score.
+- **SOLO TABLE**: Select a specific table on the home screen and play with 5 balls for the highest possible score. Clearing targets does not advance to another table.
 
+## Project Structure & Systems
+- **Home & Mode Selection (`scenes/home.tscn`, `scripts/home.gd`)**: Minimalist start screen offering **TABLE RUN**, **SOLO TABLE**, and table selection before loading `res://scenes/main.tscn`.
+- **Core Loop & Run Flow (`scenes/main.tscn`, `scripts/main.gd`, `scripts/run_manager.gd`)**: Tracks ball count (5 balls per run), score, table progression, and mode-specific advancement rules.
+- **HUD (`scripts/hud.gd`)**: Displays score, remaining balls, and active mode/table feedback.
+- **Tables & Themes (`scenes/tables/table_0.tscn`–`table_3.tscn`, `assets/tables/*.tres`, `scripts/table.gd`, `scripts/table_themes.gd`, `scripts/table_wall.gd`)**: Table scenes, resource definitions, themes, and boundary walls.
+- **Ball & Launch (`scenes/ball.tscn`, `scripts/ball.gd`, `scripts/launcher.gd`, `scripts/drain.gd`)**: Ball physics, launch impulse, and drain handling.
+- **Flippers & Playfield Elements (`scenes/flipper.tscn`, `scripts/flipper.gd`, `scripts/bumper.gd`, `scripts/kicker.gd`, `scripts/kickback.gd`, `scripts/spinner.gd`, `scripts/target.gd`, `scripts/trap.gd`, `scripts/clear_burst.gd`)**: Flippers and interactive playfield components.
 ## Basic flow
 
 1. **Start of a run.** The player starts with 5 balls and the goal is to clear as many tables as possible. A RunManager owns the balls and listens for drains. A table can also run standalone for testing, with its own ball count (default 3) and game over.

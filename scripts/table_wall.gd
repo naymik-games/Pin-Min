@@ -17,7 +17,7 @@ signal rebuilt   ## emitted after the outline is regenerated (targets can listen
 @export_range(1.0, 12.0, 0.5) var width := 3.0
 
 @export_group("Physics")
-@export_range(0.0, 1.5, 0.05) var bounce := 0.5
+@export_range(0.0, 1.5, 0.05) var bounce := 0.15
 @export_range(0.0, 1.0, 0.05) var friction := 0.1
 
 @export_group("Curve quality")

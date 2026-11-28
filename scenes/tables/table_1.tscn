@@ -1,36 +1,54 @@
-[gd_scene format=3 uid="uid://dof7h1dke1lsp"]
+[gd_scene format=3 uid="uid://bfredp2j5ct8u"]
 
 [ext_resource type="PackedScene" uid="uid://cwgta05voetry" path="res://scenes/tables/table_0.tscn" id="1_c507s"]
 [ext_resource type="Curve2D" path="res://assets/tables/table_1.tres" id="2_bkkqt"]
-[ext_resource type="Script" uid="uid://c6o0srnryj356" path="res://scripts/kicker.gd" id="3_08c37"]
-[ext_resource type="Script" uid="uid://bfvtmraum87po" path="res://scripts/spinner.gd" id="4_dsvqq"]
+[ext_resource type="Script" uid="uid://bb1u0ixqktvtj" path="res://scripts/target.gd" id="3_vuur8"]
+[ext_resource type="Script" uid="uid://bro66f4l4qw4n" path="res://scripts/bumper.gd" id="5_vuur8"]
+[ext_resource type="Script" uid="uid://cswrjgeyemlxr" path="res://scripts/table_wall.gd" id="6_spu70"]
 
 [node name="table_1" unique_id=1475713489 instance=ExtResource("1_c507s")]
-table_theme = 1
 
-[node name="Bumper" parent="." index="5" unique_id=337529630]
-position = Vector2(365, 448)
-radius = 56.0
+[node name="Launcher" parent="." index="3" unique_id=1155027437]
+position = Vector2(360, 907)
 
-[node name="TableWall" parent="." index="7" unique_id=568734537]
+[node name="TableWall" type="Path2D" parent="." index="5" unique_id=1467448930]
 curve = ExtResource("2_bkkqt")
-bounce = 0.1
+script = ExtResource("6_spu70")
+bounce = 0.5
 
-[node name="StaticBody2D" type="StaticBody2D" parent="." index="8" unique_id=1888640711]
-position = Vector2(192.99997, 882.99994)
-rotation = 0.7853982
-script = ExtResource("3_08c37")
+[node name="target_1" type="Area2D" parent="TableWall" index="0" unique_id=1916516283]
+script = ExtResource("3_vuur8")
+from_ratio = 0.282
+to_ratio = 0.343
+width = 12.0
 
-[node name="StaticBody2D2" type="StaticBody2D" parent="." index="9" unique_id=850380098]
-position = Vector2(539, 883)
-rotation = -0.7853982
-script = ExtResource("3_08c37")
+[node name="target_2" type="Area2D" parent="TableWall" index="1" unique_id=1509351644]
+monitorable = false
+script = ExtResource("3_vuur8")
+from_ratio = 0.651
+to_ratio = 0.72
+width = 12.0
 
-[node name="Area2D" type="Area2D" parent="." index="10" unique_id=788832125]
-position = Vector2(271, 742)
-rotation = -0.30891585
-script = ExtResource("4_dsvqq")
-ball_drag = 0.1
+[node name="target_3" type="Area2D" parent="TableWall" index="2" unique_id=1853763679]
+monitorable = false
+script = ExtResource("3_vuur8")
+from_ratio = 0.425
+to_ratio = 0.47
+width = 12.0
 
-[node name="trap" parent="." index="11" unique_id=2084133384]
-capture_radius = 6.0
+[node name="target_4" type="Area2D" parent="TableWall" index="3" unique_id=646064859]
+monitorable = false
+script = ExtResource("3_vuur8")
+from_ratio = 0.524
+to_ratio = 0.573
+width = 12.0
+
+[node name="bumber_1" type="StaticBody2D" parent="." index="6" unique_id=1608263994]
+position = Vector2(360, 340)
+script = ExtResource("5_vuur8")
+radius = 36.0
+
+[node name="bumber_2" type="StaticBody2D" parent="." index="7" unique_id=1155693697]
+position = Vector2(360, 625)
+script = ExtResource("5_vuur8")
+radius = 36.0

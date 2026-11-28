@@ -44,6 +44,8 @@ var _latched_right := false
 var _fill := 0.0
 var _fill_tween: Tween
 
+var _touch_left := false
+var _touch_right := false
 
 func _ready() -> void:
 	if auto_spawn:
@@ -61,8 +63,8 @@ func _physics_process(delta: float) -> void:
 			begin_charge()
 		return
 
-	var left_down := Input.is_action_pressed(left_action)
-	var right_down := Input.is_action_pressed(right_action)
+	var left_down := Input.is_action_pressed(left_action) or _touch_left
+	var right_down := Input.is_action_pressed(right_action) or _touch_right
 	_latched_left = _latched_left or left_down
 	_latched_right = _latched_right or right_down
 
@@ -73,6 +75,28 @@ func _physics_process(delta: float) -> void:
 	if not (left_down or right_down or _touch_held):
 		release_charge()
 
+
+func set_touch_sides(left_held: bool, right_held: bool) -> void:
+	var prev_any := _touch_left or _touch_right
+	_touch_left = left_held
+	_touch_right = right_held
+	var now_any := _touch_left or _touch_right
+
+	if not _loaded:
+		return
+
+	# Start charging on a fresh touch press while ball is waiting in the ring.
+	if not charging and not prev_any and now_any:
+		begin_charge(true)
+	elif charging and not now_any and not Input.is_action_pressed(left_action) \
+			and not Input.is_action_pressed(right_action):
+		release_charge()
+
+
+func clear_touch_state() -> void:
+	_touch_left = false
+	_touch_right = false
+	_touch_held = false
 
 ## Public so on-screen buttons can drive it: begin_charge(true) on press, release_charge() on release.
 func begin_charge(from_touch := false) -> void:

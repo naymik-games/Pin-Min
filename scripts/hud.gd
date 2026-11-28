@@ -1,8 +1,9 @@
 class_name HUD
 extends CanvasLayer
-## Builds the in-run HUD (balls, score, tables cleared) and the game over panel in code.
+## Builds the in-run HUD (balls, score, tables cleared, home button) and the game over panel in code.
 
 signal play_again
+signal home_pressed
 
 @export var text_color := Color(0.13, 0.13, 0.13)
 @export var font_size := 28
@@ -14,6 +15,7 @@ signal play_again
 @export var panel_border := Color(0.13, 0.13, 0.13)
 @export var border_width := 3
 @export var corner_radius := 16
+@export_file("*.tscn") var home_scene_path := "res://scenes/home.tscn"
 
 var _balls: Label
 var _score: Label
@@ -58,7 +60,7 @@ func _build_top_bar() -> void:
 	# in the stylebox's content margins, and the bar still spans the full width.
 	var bar := PanelContainer.new()
 	bar.set_anchors_preset(Control.PRESET_TOP_WIDE)
-	bar.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	bar.mouse_filter = Control.MOUSE_FILTER_STOP
 	var bar_box := StyleBoxFlat.new()
 	bar_box.bg_color = bar_bg
 	bar_box.content_margin_left = margin
@@ -69,8 +71,22 @@ func _build_top_bar() -> void:
 	add_child(bar)
 
 	var row := HBoxContainer.new()
-	row.mouse_filter = Control.MOUSE_FILTER_IGNORE
+	row.add_theme_constant_override("separation", 16)
 	bar.add_child(row)
+
+	var top_home_button := Button.new()
+	top_home_button.text = "Home"
+	top_home_button.add_theme_font_size_override("font_size", max(18, font_size - 6))
+	top_home_button.add_theme_color_override("font_color", text_color)
+	top_home_button.add_theme_color_override("font_hover_color", text_color)
+	top_home_button.add_theme_color_override("font_pressed_color", panel_bg)
+	top_home_button.custom_minimum_size = Vector2(0, 44)
+	top_home_button.add_theme_stylebox_override("normal", _make_box(panel_bg, 8))
+	top_home_button.add_theme_stylebox_override("hover", _make_box(Color(0.94, 0.78, 0.33), 8))
+	top_home_button.add_theme_stylebox_override("pressed", _make_box(panel_border, 8))
+	top_home_button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
+	top_home_button.pressed.connect(_on_home_pressed)
+	row.add_child(top_home_button)
 
 	_balls = _make_label("Balls: 0", HORIZONTAL_ALIGNMENT_LEFT)
 	_score = _make_label("0", HORIZONTAL_ALIGNMENT_CENTER)
@@ -114,8 +130,18 @@ func _build_game_over() -> void:
 	_result = _make_label("", HORIZONTAL_ALIGNMENT_CENTER)
 	box.add_child(_result)
 
+	var replay_button := _make_panel_button("Play again")
+	replay_button.pressed.connect(func(): play_again.emit())
+	box.add_child(replay_button)
+
+	var home_button := _make_panel_button("Home")
+	home_button.pressed.connect(_on_home_pressed)
+	box.add_child(home_button)
+
+
+func _make_panel_button(label: String) -> Button:
 	var button := Button.new()
-	button.text = "Play again"
+	button.text = label
 	button.add_theme_font_size_override("font_size", font_size)
 	button.add_theme_color_override("font_color", text_color)
 	button.add_theme_color_override("font_hover_color", text_color)
@@ -125,8 +151,15 @@ func _build_game_over() -> void:
 	button.add_theme_stylebox_override("hover", _make_box(Color(0.94, 0.78, 0.33), 12))
 	button.add_theme_stylebox_override("pressed", _make_box(panel_border, 12))
 	button.add_theme_stylebox_override("focus", StyleBoxEmpty.new())
-	button.pressed.connect(func(): play_again.emit())
-	box.add_child(button)
+	return button
+
+
+func _on_home_pressed() -> void:
+	home_pressed.emit()
+	if not home_scene_path.is_empty():
+		var err := get_tree().change_scene_to_file(home_scene_path)
+		if err != OK:
+			push_error("Failed to load home scene '%s' (error %d)" % [home_scene_path, err])
 
 
 func _make_box(bg: Color, radius := -1) -> StyleBoxFlat:
@@ -137,6 +170,7 @@ func _make_box(bg: Color, radius := -1) -> StyleBoxFlat:
 	sb.set_corner_radius_all(corner_radius if radius < 0 else radius)
 	sb.anti_aliasing = true
 	return sb
+
 
 func _make_label(text: String, align: HorizontalAlignment) -> Label:
 	var l := Label.new()

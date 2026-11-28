@@ -5,10 +5,6 @@
 [ext_resource type="Script" uid="uid://dohdienup1s8o" path="res://scripts/launcher.gd" id="4_e1moh"]
 [ext_resource type="PackedScene" uid="uid://cw5fiouwq6wwe" path="res://scenes/ball.tscn" id="5_5it3b"]
 [ext_resource type="Script" uid="uid://budstbh6abhrs" path="res://scripts/drain.gd" id="6_g0e7t"]
-[ext_resource type="Script" uid="uid://bro66f4l4qw4n" path="res://scripts/bumper.gd" id="7_ov7a8"]
-[ext_resource type="Script" uid="uid://cswrjgeyemlxr" path="res://scripts/table_wall.gd" id="8_docs3"]
-[ext_resource type="Curve2D" path="res://assets/tables/test_table_outline.tres" id="8_e1moh"]
-[ext_resource type="Script" uid="uid://bb1u0ixqktvtj" path="res://scripts/target.gd" id="10_5it3b"]
 
 [node name="table" type="Node2D" unique_id=1475713489]
 script = ExtResource("1_2f5gb")
@@ -51,26 +47,3 @@ launch_dir = Vector2(0.05, -1)
 [node name="Drain" type="Area2D" parent="." unique_id=246878163]
 position = Vector2(360, 1288)
 script = ExtResource("6_g0e7t")
-
-[node name="Bumper" type="StaticBody2D" parent="." unique_id=337529630]
-position = Vector2(259, 578)
-script = ExtResource("7_ov7a8")
-
-[node name="TableWall" type="Path2D" parent="." unique_id=568734537]
-curve = ExtResource("8_e1moh")
-script = ExtResource("8_docs3")
-bounce = 0.2
-
-[node name="target" type="Area2D" parent="TableWall" unique_id=2004144084]
-monitorable = false
-script = ExtResource("10_5it3b")
-from_ratio = 0.293
-to_ratio = 0.335
-width = 12.0
-
-[node name="target2" type="Area2D" parent="TableWall" unique_id=832299761]
-monitorable = false
-script = ExtResource("10_5it3b")
-from_ratio = 0.662
-to_ratio = 0.704
-width = 12.0

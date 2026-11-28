@@ -1,0 +1,12 @@
+[gd_scene format=3 uid="uid://byqajbgt4fj0w"]
+
+[ext_resource type="Script" uid="uid://cko6b2b7ppulp" path="res://scripts/home.gd" id="1_krot7"]
+
+[node name="home" type="Control" unique_id=1864706901]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_krot7")

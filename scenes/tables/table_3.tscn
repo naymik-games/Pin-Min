@@ -1,16 +1,85 @@
 [gd_scene format=3 uid="uid://dhj3jtlupqqml"]
 
 [ext_resource type="PackedScene" uid="uid://cwgta05voetry" path="res://scenes/tables/table_0.tscn" id="1_ke0hl"]
-[ext_resource type="Curve2D" path="res://assets/tables/table_3.tres" id="2_8oyqu"]
-[ext_resource type="Script" uid="uid://d30ghclesk2fp" path="res://scripts/kickback.gd" id="3_8oyqu"]
+[ext_resource type="Curve2D" path="res://assets/tables/test_table_outline.tres" id="2_8oyqu"]
+[ext_resource type="Script" uid="uid://cswrjgeyemlxr" path="res://scripts/table_wall.gd" id="3_rn73k"]
+[ext_resource type="Script" uid="uid://bb1u0ixqktvtj" path="res://scripts/target.gd" id="4_rn73k"]
+[ext_resource type="Script" uid="uid://bro66f4l4qw4n" path="res://scripts/bumper.gd" id="5_jxtbd"]
+[ext_resource type="Script" uid="uid://bfvtmraum87po" path="res://scripts/spinner.gd" id="6_by4q4"]
 
 [node name="table_3" unique_id=1475713489 instance=ExtResource("1_ke0hl")]
 
-[node name="TableWall" parent="." index="6" unique_id=568734537]
-curve = ExtResource("2_8oyqu")
+[node name="Launcher" parent="." index="3" unique_id=1155027437]
+launch_angle_deg = 15.0
 
-[node name="Area2D" type="Area2D" parent="." index="7" unique_id=1042464001]
-position = Vector2(31, 1092)
-script = ExtResource("3_8oyqu")
-points = 25
-kick_speed = 1800.0
+[node name="TableWall" type="Path2D" parent="." index="5" unique_id=1368804868]
+curve = ExtResource("2_8oyqu")
+script = ExtResource("3_rn73k")
+
+[node name="target_1" type="Area2D" parent="TableWall" index="0" unique_id=1878519250]
+script = ExtResource("4_rn73k")
+from_ratio = 0.069
+to_ratio = 0.082
+width = 12.0
+
+[node name="target_2" type="Area2D" parent="TableWall" index="1" unique_id=1039641820]
+monitorable = false
+script = ExtResource("4_rn73k")
+from_ratio = 0.284
+to_ratio = 0.331
+width = 12.0
+
+[node name="target_3" type="Area2D" parent="TableWall" index="2" unique_id=1807670109]
+monitorable = false
+script = ExtResource("4_rn73k")
+from_ratio = 0.383
+to_ratio = 0.41
+width = 12.0
+
+[node name="target_4" type="Area2D" parent="TableWall" index="3" unique_id=932332595]
+monitorable = false
+script = ExtResource("4_rn73k")
+from_ratio = 0.458
+to_ratio = 0.541
+width = 12.0
+
+[node name="target_5" type="Area2D" parent="TableWall" index="4" unique_id=1058450114]
+monitorable = false
+script = ExtResource("4_rn73k")
+from_ratio = 0.589
+to_ratio = 0.616
+width = 12.0
+
+[node name="target_6" type="Area2D" parent="TableWall" index="5" unique_id=1927834240]
+monitorable = false
+script = ExtResource("4_rn73k")
+from_ratio = 0.664
+to_ratio = 0.719
+width = 12.0
+
+[node name="target_7" type="Area2D" parent="TableWall" index="6" unique_id=1068317073]
+monitorable = false
+script = ExtResource("4_rn73k")
+from_ratio = 0.92
+to_ratio = 0.933
+width = 12.0
+
+[node name="bumper" type="StaticBody2D" parent="." index="6" unique_id=58295012]
+position = Vector2(475, 508)
+script = ExtResource("5_jxtbd")
+
+[node name="bumper2" type="StaticBody2D" parent="." index="7" unique_id=1396256867]
+position = Vector2(239, 508)
+script = ExtResource("5_jxtbd")
+
+[node name="bumper3" type="StaticBody2D" parent="." index="8" unique_id=839461883]
+position = Vector2(549, 731)
+script = ExtResource("5_jxtbd")
+
+[node name="bumper4" type="StaticBody2D" parent="." index="9" unique_id=380496844]
+position = Vector2(168, 731)
+script = ExtResource("5_jxtbd")
+
+[node name="spinner" type="Area2D" parent="." index="10" unique_id=1521460436]
+position = Vector2(361, 598)
+script = ExtResource("6_by4q4")

@@ -11,9 +11,13 @@ config_version=5
 [application]
 
 config/name="PinMin"
-run/main_scene="uid://yii2xmxnyv17"
+run/main_scene="uid://byqajbgt4fj0w"
 config/features=PackedStringArray("4.7", "Mobile")
 config/icon="res://icon.svg"
+
+[autoload]
+
+GameSession="*uid://5g0kofkkqv82"
 
 [display]
 

@@ -31,7 +31,8 @@ var standalone := true
 @export var starting_balls := 3
 @export var recall_timeout := 12.0     ## safety: recall the ball anyway if it never gets a clear path
 
-
+var solo_mode := false
+var _solo_reset_cursor := 0
 var score := 0
 var balls_left := 0
 
@@ -43,6 +44,11 @@ var _clearing := false
 var _pulling := false
 var _bursting := false
 var _clear_time := 0.0
+
+var _left_flippers: Array[Flipper] = []
+var _right_flippers: Array[Flipper] = []
+var _left_touch_ids: Dictionary = {}   # touch_index -> true
+var _right_touch_ids: Dictionary = {}  # touch_index -> true
 
 @onready var launcher: Launcher = $Launcher
 @onready var drain: Drain = $Drain
@@ -64,7 +70,7 @@ func _ready() -> void:
 	launcher.ball_spawned.connect(func(_ball): get_tree().call_group("kickbacks", "new_ball"))
 
 	_setup_targets()
-
+	_setup_flippers()
 
 func add_score(points: int) -> void:
 	score += points
@@ -86,6 +92,7 @@ func restart() -> void:
 			t.reset()
 	if not _set_ids.is_empty():
 		_activate_set(0, false)
+	clear_touch_flippers()
 	get_tree().call_group("kickbacks", "rearm")   # a restart always refills them
 	launcher.respawn()
 
@@ -108,7 +115,7 @@ func _on_ball_drained(_ball: Ball) -> void:
 		launcher.respawn()
 	else:
 		game_over.emit()
-
+	clear_touch_flippers()
 
 ## Called by the RunManager when the player still has balls left.
 func respawn_ball() -> void:
@@ -152,8 +159,43 @@ func _on_target_collected(_target: Target, points: int) -> void:
 	set_completed.emit(_active_set_index)
 	if _active_set_index + 1 < _set_ids.size():
 		_activate_set(_active_set_index + 1, true)
+	elif solo_mode:
+		_advance_solo_target_reset()
 	else:
 		_begin_clear()
+
+func _advance_solo_target_reset() -> void:
+	if _set_ids.is_empty():
+		return
+
+	# If we've already stepped through every set once, reset all targets across all sets.
+	if _solo_reset_cursor >= _set_ids.size():
+		_solo_reset_cursor = 0
+		for set_id in _set_ids:
+			for t in _sets[set_id]:
+				t.reset()
+		_activate_set(0, true)
+		return
+
+	# Otherwise, reset only the current set in the cycle and advance the cursor.
+	var target_set_id = _set_ids[_solo_reset_cursor]
+	for t in _sets[target_set_id]:
+		t.reset()
+	_solo_reset_cursor += 1
+
+	# Keep remaining active set state consistent so play continues smoothly.
+	var active_id = _set_ids[_active_set_index]
+	_remaining = 0
+	for t in _sets[active_id]:
+		if t.is_active and not t.is_collected():
+			_remaining += 1
+			
+func reset_targets_only() -> void:
+	for set_id in _set_ids:
+		for t in _sets[set_id]:
+			t.reset()
+	if not _set_ids.is_empty():
+		_activate_set(0, true)
 
 
 # ---------------------------------------------------------------- theme
@@ -171,7 +213,7 @@ func apply_theme(id: TableThemes.Id = table_theme) -> void:
 	# Outline, flippers and bumpers.
 	for n in find_children("*", "", true, false):
 		if n is TableWall or n is Flipper or n is Bumper or n is Kicker or n is Spinner \
-				or n is Trap or n is Kickback:
+				or n is Trap or n is Kickback or n is OneWayGate:
 			n.color = fg
 			n.queue_redraw()
 
@@ -243,3 +285,117 @@ func _start_burst() -> void:
 	add_child(burst)
 	burst.finished.connect(func(): table_completed.emit())
 	burst.play()
+
+
+## Resets target sets and clear state so a solo-table run can keep scoring
+## on the same table without resetting score or ball count.
+func reset_for_solo_loop() -> void:
+	_clearing = false
+	_pulling = false
+	_bursting = false
+	_clear_time = 0.0
+	for set_id in _set_ids:
+		for t in _sets[set_id]:
+			t.reset()
+	if not _set_ids.is_empty():
+		_activate_set(0, true)
+	get_tree().call_group("kickbacks", "rearm")
+	if not is_instance_valid(launcher.ball):
+		launcher.respawn()
+
+
+# ---------------------------------------------------------------- touch flippers
+
+func _setup_flippers() -> void:
+	_left_flippers.clear()
+	_right_flippers.clear()
+
+	for n in find_children("*", "", true, false):
+		if n is Flipper:
+			if n.side == 0:
+				_left_flippers.append(n)
+			else:
+				_right_flippers.append(n)
+
+	# Fallback by node name if side wasn't set as expected.
+	if _left_flippers.is_empty():
+		var fl := find_child("FlipperLeft", true, false) as Flipper
+		if fl:
+			_left_flippers.append(fl)
+	if _right_flippers.is_empty():
+		var fr := find_child("FlipperRight", true, false) as Flipper
+		if fr:
+			_right_flippers.append(fr)
+
+	_apply_touch_flipper_states()
+
+
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventScreenTouch:
+		if event.pressed:
+			_add_touch_to_side(event.index, event.position.x)
+		else:
+			_remove_touch(event.index)
+	elif event is InputEventScreenDrag:
+		_update_touch_side(event.index, event.position.x)
+
+
+func _add_touch_to_side(touch_id: int, x_pos: float) -> void:
+	var mid_x := get_viewport_rect().size.x * 0.5
+	if x_pos < mid_x:
+		_left_touch_ids[touch_id] = true
+	else:
+		_right_touch_ids[touch_id] = true
+	_apply_touch_flipper_states()
+
+
+func _update_touch_side(touch_id: int, x_pos: float) -> void:
+	var was_left := _left_touch_ids.has(touch_id)
+	var was_right := _right_touch_ids.has(touch_id)
+	if not was_left and not was_right:
+		return
+
+	var mid_x := get_viewport_rect().size.x * 0.5
+	var now_left := x_pos < mid_x
+	if now_left and not was_left:
+		_right_touch_ids.erase(touch_id)
+		_left_touch_ids[touch_id] = true
+		_apply_touch_flipper_states()
+	elif not now_left and not was_right:
+		_left_touch_ids.erase(touch_id)
+		_right_touch_ids[touch_id] = true
+		_apply_touch_flipper_states()
+
+
+func _remove_touch(touch_id: int) -> void:
+	var changed := false
+	if _left_touch_ids.erase(touch_id):
+		changed = true
+	if _right_touch_ids.erase(touch_id):
+		changed = true
+	if changed:
+		_apply_touch_flipper_states()
+
+
+func _apply_touch_flipper_states() -> void:
+	var left_held := not _left_touch_ids.is_empty()
+	var right_held := not _right_touch_ids.is_empty()
+
+	for f in _left_flippers:
+		if is_instance_valid(f):
+			f.set_touch_pressed(left_held)
+
+	for f in _right_flippers:
+		if is_instance_valid(f):
+			f.set_touch_pressed(right_held)
+
+	if is_instance_valid(launcher):
+		launcher.set_touch_sides(left_held, right_held)
+
+
+func clear_touch_flippers() -> void:
+	_left_touch_ids.clear()
+	_right_touch_ids.clear()
+	if is_instance_valid(launcher):
+		launcher.clear_touch_state()
+	_apply_touch_flipper_states()
