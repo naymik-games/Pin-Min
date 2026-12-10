@@ -36,6 +36,7 @@ const DISARMED_ALPHA := 0.3
 		queue_redraw()
 
 @export var points := 0                 ## awarded per kick (0 = none)
+@export var bonus := false            ## lights one bonus light per kick
 
 @export_group("Charges")
 @export var infinite := false:
@@ -127,6 +128,8 @@ func _on_body_entered(body: Node2D) -> void:
 	_play_pop()
 	queue_redraw()
 	hit.emit(self, points)
+	if bonus:
+		get_tree().call_group("bonus_lights", "light_next")
 
 
 func _play_pop() -> void:

@@ -94,12 +94,15 @@ func restart() -> void:
 		_activate_set(0, false)
 	clear_touch_flippers()
 	get_tree().call_group("kickbacks", "rearm")   # a restart always refills them
+	get_tree().call_group("lane_rollovers", "clear_lit")
+	get_tree().call_group("bonus_lights", "reset")
 	launcher.respawn()
 
 
 # ---------------------------------------------------------------- balls
 
 func _on_ball_drained(_ball: Ball) -> void:
+	_pay_bonus()
 	if _clearing:
 		if not _pulling:                       # ball fell out before it could be recalled
 			if is_instance_valid(launcher.ball):
@@ -116,6 +119,15 @@ func _on_ball_drained(_ball: Ball) -> void:
 	else:
 		game_over.emit()
 	clear_touch_flippers()
+
+## Pays out every BonusLights node (ball drained or recalled after a clear).
+func _pay_bonus() -> void:
+	for n in get_tree().get_nodes_in_group("bonus_lights"):
+		if is_ancestor_of(n):
+			var pts: int = n.collect()
+			if pts > 0:
+				add_score(pts)
+
 
 ## Called by the RunManager when the player still has balls left.
 func respawn_ball() -> void:
@@ -213,7 +225,7 @@ func apply_theme(id: TableThemes.Id = table_theme) -> void:
 	# Outline, flippers and bumpers.
 	for n in find_children("*", "", true, false):
 		if n is TableWall or n is Flipper or n is Bumper or n is Kicker or n is Spinner \
-				or n is Trap or n is Kickback or n is OneWayGate:
+				or n is Trap or n is Kickback or n is OneWayGate or n is LaneRollover or n is BonusLights:
 			n.color = fg
 			n.queue_redraw()
 
@@ -277,6 +289,7 @@ func _has_clear_path(ball: Ball) -> bool:
 func _start_burst() -> void:
 	if _bursting:
 		return
+	_pay_bonus()
 	_bursting = true
 	var burst := ClearBurst.new()
 	burst.color = launcher.fill_color                 # the yellow

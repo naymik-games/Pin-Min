@@ -1,0 +1,37 @@
+[gd_scene format=3 uid="uid://8v4yy5cxtkyp"]
+
+[ext_resource type="PackedScene" uid="uid://cwgta05voetry" path="res://scenes/tables/table_0.tscn" id="1_m4b3n"]
+[ext_resource type="Curve2D" path="res://assets/tables/test_table_4-a.tres" id="2_jicvy"]
+[ext_resource type="Script" uid="uid://cswrjgeyemlxr" path="res://scripts/table_wall.gd" id="3_037ct"]
+[ext_resource type="Curve2D" path="res://assets/tables/test_table_4-b.tres" id="4_xkij7"]
+[ext_resource type="Script" uid="uid://fvp7xeyp2cea" path="res://scripts/one_way_gate.gd" id="5_037ct"]
+[ext_resource type="Script" uid="uid://c6o0srnryj356" path="res://scripts/kicker.gd" id="6_xkij7"]
+
+[node name="table_5" unique_id=1475713489 instance=ExtResource("1_m4b3n")]
+
+[node name="Launcher" parent="." index="3" unique_id=1155027437]
+position = Vector2(688, 911)
+launch_dir = Vector2(0, -1)
+launch_angle_deg = 0.0
+min_speed = 1800.0
+max_speed = 1800.0
+
+[node name="TableWall" type="Path2D" parent="." index="5" unique_id=618065080]
+curve = ExtResource("2_jicvy")
+script = ExtResource("3_037ct")
+
+[node name="Path2D" type="Path2D" parent="." index="6" unique_id=1666446959]
+curve = ExtResource("4_xkij7")
+script = ExtResource("3_037ct")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." index="7" unique_id=1467360932]
+position = Vector2(545, 202.99997)
+rotation = -3.947029
+script = ExtResource("5_037ct")
+width = 72.0
+
+[node name="StaticBody2D2" type="StaticBody2D" parent="." index="8" unique_id=106964406]
+position = Vector2(182.00002, 205.00002)
+rotation = 1.1035584
+script = ExtResource("6_xkij7")
+size = Vector2(56, 28)

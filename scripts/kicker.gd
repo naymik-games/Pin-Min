@@ -34,6 +34,7 @@ const TRIGGER_INSET := 2.0
 		queue_redraw()
 
 @export var points := 50
+@export var bonus := false   ## lights one bonus light per kick
 
 @export_group("Kick")
 @export var kick_speed := 700.0         ## minimum speed the ball leaves at
@@ -142,6 +143,8 @@ func _on_body_entered(body: Node2D) -> void:
 
 	_play_pop()
 	hit.emit(self, points)
+	if bonus:
+		get_tree().call_group("bonus_lights", "light_next")
 
 
 func _play_pop() -> void:

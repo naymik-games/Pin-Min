@@ -10,6 +10,8 @@ const TABLE_PATHS: Array[String] = [
 	"res://scenes/tables/table_1.tscn",
 	"res://scenes/tables/table_2.tscn",
 	"res://scenes/tables/table_3.tscn",
+	"res://scenes/tables/table_4.tscn",
+	"res://scenes/tables/table_6.tscn",
 ]
 
 const TABLE_NAMES: Array[String] = [
@@ -17,6 +19,8 @@ const TABLE_NAMES: Array[String] = [
 	"TABLE 1",
 	"TABLE 2",
 	"TABLE 3",
+	"TABLE 4",
+	"TABLE 5",
 ]
 
 var mode: Mode = Mode.TABLE_RUN

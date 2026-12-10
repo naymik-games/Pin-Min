@@ -41,6 +41,8 @@ signal hit(source: Node2D, points: int)
 		queue_redraw()
 
 @export var points_per_revolution := 10
+## Lights one bonus light per spin (on its first revolution after it starts moving).
+@export var bonus := false
 
 @export_group("Spin")
 @export var spin_gain := 0.05           ## rad/s of spin per px/s of ball speed across the bar
@@ -57,6 +59,7 @@ signal hit(source: Node2D, points: int)
 
 var _angle := 0.0     ## drawing angle; 0 = edge-on
 var _omega := 0.0     ## current spin, rad/s (sign = direction)
+var _bonus_given := false  ## already lit a bonus light during this spin
 var _progress := 0.0  ## angle turned since the spinner last started, for revolution counting
 
 
@@ -111,6 +114,7 @@ func _physics_process(delta: float) -> void:
 	if absf(_omega) < min_spin:
 		_omega = 0.0
 		_progress = 0.0
+		_bonus_given = false
 		queue_redraw()
 		return
 
@@ -120,6 +124,9 @@ func _physics_process(delta: float) -> void:
 	while _progress >= TAU:
 		_progress -= TAU
 		hit.emit(self, points_per_revolution)
+		if bonus and not _bonus_given:
+			_bonus_given = true
+			get_tree().call_group("bonus_lights", "light_next")
 
 	queue_redraw()
 

@@ -64,7 +64,7 @@ A minimalist 2D pinball game built in Godot with custom table layouts, modular p
 
 - **Drop targets:** a bank that drops when hit. When all of them are down, targets become active (exact behavior still to decide).
 - **Rollover lanes:** lights up as the ball passes through, with a bonus when all are lit.
-- **One-way gate:** the ball passes in one direction only.
+
 - **Magnet or gravity well:** pulls the ball toward its centre.
 - **Windmill:** a slowly rotating bar that bats the ball.
 - **Moving bumper or wall:** slides along a path.

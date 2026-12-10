@@ -17,6 +17,7 @@ enum Kind { ROUND, SQUARE }
 @export var size := Vector2(56.0, 56.0) ## square bumper
 @export var color := Color(0.13, 0.13, 0.13)
 @export var points := 100
+@export var bonus := false   ## lights one bonus light per hit
 
 @export_group("Kick")
 @export var kick_speed := 700.0         ## minimum speed the ball leaves at
@@ -85,6 +86,8 @@ func _on_body_entered(body: Node2D) -> void:
 
 	_play_pop()
 	hit.emit(self, points)
+	if bonus:
+		get_tree().call_group("bonus_lights", "light_next")
 
 
 func _kick_direction(ball_pos: Vector2) -> Vector2:

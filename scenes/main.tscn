@@ -6,13 +6,15 @@
 [ext_resource type="Script" uid="uid://c7g5pcv3bf186" path="res://scripts/hud.gd" id="3_sugp2"]
 [ext_resource type="PackedScene" uid="uid://bfredp2j5ct8u" path="res://scenes/tables/table_1.tscn" id="4_o6xl0"]
 [ext_resource type="PackedScene" uid="uid://bv63f7ely8drn" path="res://scenes/tables/table_2.tscn" id="5_tipki"]
+[ext_resource type="PackedScene" uid="uid://cebf2wlk50smx" path="res://scenes/tables/table_4.tscn" id="6_o6xl0"]
+[ext_resource type="PackedScene" uid="uid://cmclxl33l60pu" path="res://scenes/tables/table_6.tscn" id="7_tipki"]
 
 [node name="Main" type="Node2D" unique_id=380326826]
 script = ExtResource("1_0wfyh")
 
 [node name="RunManager" type="Node" parent="." unique_id=1108364666 node_paths=PackedStringArray("table_container")]
 script = ExtResource("1_o5qli")
-table_scenes = Array[PackedScene]([ExtResource("4_o6xl0"), ExtResource("5_tipki"), ExtResource("3_o6xl0")])
+table_scenes = Array[PackedScene]([ExtResource("7_tipki"), ExtResource("4_o6xl0"), ExtResource("5_tipki"), ExtResource("3_o6xl0"), ExtResource("6_o6xl0")])
 table_container = NodePath("../TableContainer")
 
 [node name="TableContainer" type="Node2D" parent="." unique_id=1898096039]

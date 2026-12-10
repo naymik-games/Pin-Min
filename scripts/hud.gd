@@ -7,7 +7,7 @@ signal home_pressed
 
 @export var text_color := Color(0.13, 0.13, 0.13)
 @export var font_size := 28
-@export var margin := 24
+@export var margin := 16
 @export var dim_color := Color(0.571, 0.571, 0.571, 0.85)
 
 @export var bar_bg := Color.WHITE

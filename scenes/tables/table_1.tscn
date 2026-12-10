@@ -8,6 +8,9 @@
 
 [node name="table_1" unique_id=1475713489 instance=ExtResource("1_c507s")]
 
+[node name="TableBG" parent="." index="0" unique_id=1348427906]
+color = Color(0, 0.17932239, 0.17975059, 1)
+
 [node name="Launcher" parent="." index="3" unique_id=1155027437]
 position = Vector2(360, 907)
 

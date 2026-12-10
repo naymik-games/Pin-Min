@@ -38,6 +38,7 @@ const DASH_FILL := 0.55
 		queue_redraw()
 
 @export var points := 100
+@export var bonus := false   ## lights one bonus light per capture
 
 @export_group("Hold")
 @export var hold_time := 0.8            ## seconds the ball is held before launch
@@ -100,6 +101,8 @@ func _on_body_entered(body: Node2D) -> void:
 	_hold_left = hold_time
 	_capture.call_deferred(_held_ball)  # physics state can't change mid-callback
 	hit.emit(self, points)
+	if bonus:
+		get_tree().call_group("bonus_lights", "light_next")
 
 
 func _capture(ball: Ball) -> void:
